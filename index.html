@@ -25,6 +25,10 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+        html {
+            height: 100%;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif;
             background: var(--bg);
@@ -33,7 +37,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            position: fixed;
             width: 100%;
             height: 100%;
         }
@@ -257,6 +260,8 @@
             padding: 8px 12px;
             overflow-x: auto;
             flex-shrink: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
@@ -409,7 +414,7 @@
                 plan: "(1) تحليل العمليات الحالية → (2) تقديم tactics لزيادة الإيرادات",
                 bullets: [
                     "تطبيق برنامج إحالة بين الأقسام بعمولة 15%",
-                    "إطلاق باقة VIP بسعر ضعف السعر العادي مع خدمات إضافية",
+                    "إطلاق باقة VIP بسعر ضعف السعر العادي ��ع خدمات إضافية",
                     "إضافة نقاط ولاء رقمية لكل زيارة (قابلة للاستبدال بخدمات)",
                     "تدريب موظفي الاستقبال على سكريبت upsell من 3 جمل فقط",
                     "تقليل وقت الانتظار 30% عبر تسجيل مسبق إلكتروني",
@@ -516,9 +521,9 @@
             if (textLower.includes('revenue') || textLower.includes('إيراد') || textLower.includes('ربح')) {
                 customBullets = data.bullets.slice(0, 5);
             } else if (textLower.includes('wait') || textLower.includes('انتظار') || textLower.includes('وقت')) {
-                customBullets = [data.bullets[4], "إضافة شاشات إعلامية في الردهة", "تقسيم المواعيد إلى فترات 15 دقيقة", "تفعيل إشعارات SMS قبل الموعد بساعة"];
+                customBullets = [data.bullets[4], "إضافة شاشات إعلامية في الردهة", "تقسيم المواعيد إلى فترات 15 دقيقة", "تفعيل إشعارات الرسائل النصية للتأكيد", "تطبيق نظام الدور الإلكتروني"];
             } else if (textLower.includes('vip')) {
-                customBullets = [data.bullets[1], "غرفة انتظار فاخرة مع مشروبات ومقبلات", "خط ساخن خاص للحجز والاستفسار", "خدمة توصيل من وإلى العيادة", "متابعة شخصية بعد العلاج لمدة 30 يوم"];
+                customBullets = [data.bullets[1], "غرفة انتظار فاخرة مع مشروبات ومقبلات", "خط ساخن خاص للحجز والاستفسار", "خدمة توصيل للعلاجات المنزلية", "استقبال شخصي وأولويات الحجز"];
             }
 
             return `<span class="section-marker">📋 المهمة:</span> ${input.substring(0, 40)}<br><br>
